@@ -16,6 +16,7 @@ Built with the help of Claude Code. I review and test everything I publish.
 - Admin access to servers only over a Tailscale VPN.
 - IPv6 turned off, so there is no IPv6 path around the filter.
 - Smart devices (plugs, bulbs, TVs) shared the same network as phones, laptops and servers.
+  Only the plugs and bulbs have moved to their own network so far (see Part B).
 
 ## Part A: force every device through Pi-hole
 Many devices ignore the DNS server the router gives them. Some use a hard-coded public resolver. Browsers and phones can use encrypted DNS. A filter only works if devices cannot skip it.
@@ -74,7 +75,7 @@ From a test client on the IoT network:
 - Part B: point the Wi-Fi back at the main network, then delete the network, zone and policies. Set the Pi-holes back to answering the main network only.
 
 ## Results
-Every device uses the filter, and I can see which ones tried not to. Smart devices are walled off. I made each change on its own day, so any problem could be traced to one change.
+Every device uses the filter, and I can see which ones tried not to. The plugs and bulbs are walled off. The TVs, the streaming box and the Hue bridge are still on the main network, and moving them is the next step. I made each change on its own day, so any problem could be traced to one change.
 
 ## Skills shown
 Network segmentation (VLANs, firewall zones), NAT, DNS security (DoT/DoH), Pi-hole, change planning with tests and rollback.
